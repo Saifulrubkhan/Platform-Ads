@@ -1,3 +1,6 @@
+# The AWS account Terraform is signed in to, so its number stays out of git.
+data "aws_caller_identity" "current" {}
+
 resource "aws_ecs_cluster" "main" {
   name = "ads-platform-cluster"
 }
@@ -15,7 +18,7 @@ resource "aws_ecs_task_definition" "app" {
   container_definitions = jsonencode([
     {
       name  = "ads-platform"
-      image = "798644228373.dkr.ecr.us-east-1.amazonaws.com/ads-platform:latest"
+      image = "${data.aws_caller_identity.current.account_id}.dkr.ecr.us-east-1.amazonaws.com/ads-platform:latest"
 
       essential = true
 
